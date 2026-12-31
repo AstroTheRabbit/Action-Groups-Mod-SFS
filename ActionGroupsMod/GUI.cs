@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using ModLoader.Helpers;
 using SFS.Builds;
 using SFS.Input;
 using SFS.Parts;
@@ -39,6 +40,12 @@ namespace ActionGroupsMod
         private static List<Button> buttons_groups;
         private static Button button_new;
         private static ActionGroupInfoUI actionGroupInfoUI;
+
+        public static void Init()
+        {
+            SceneHelper.OnWorldSceneLoaded += () => PlayerController.main.player.OnChange += OnPlayerChange;
+            SceneHelper.OnWorldSceneUnloaded += () => PlayerController.main.player.OnChange -= OnPlayerChange;
+        }
 
         private static void CreateUI()
         {

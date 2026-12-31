@@ -1,5 +1,5 @@
-using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using CustomSaveData;
 using SFS.Builds;
@@ -11,7 +11,7 @@ using static CustomSaveData.Entrypoint;
 
 namespace ActionGroupsMod
 {
-    [Serializable]
+    [SuppressMessage("ReSharper", "FieldCanBeMadeReadOnly.Global")]
     public class ActionGroupSave
     {
         public string name;
@@ -44,7 +44,7 @@ namespace ActionGroupsMod
             return saves.Select(save => new ActionGroup(save, parts)).ToList();
         }
 
-        public static void AddHelpers()
+        public static void Init()
         {
             BlueprintHelper.OnSave += Blueprint_OnSave;
             BlueprintHelper.OnLoad += Blueprint_OnLoad;
